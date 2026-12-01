@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -19,30 +20,14 @@ const team = [
     role: member.designation,
     experience: member.experience,
     qualification: member.qualification,
-    membership: `ICAI member since [year]`,
     subjects: member.subjects,
     levels: member.level,
-    stream: "CA" as const,
+    stream: member.qualification.includes("CS") ? "CA & CS" : "CA",
     bio: member.bio,
     photo: member.photo,
     samplePhoto: `/faculty/sample/${member.id}.svg`,
     tone: index % 2 === 0 ? "faculty-portrait-blue" : "faculty-portrait-gold",
   })),
-  {
-    id: "cs-faculty",
-    name: "[Name], CS",
-    role: "Company Secretary Faculty",
-    experience: "CS Faculty",
-    qualification: "Company Secretary",
-    membership: "ICSI member since [year]",
-    subjects: ["[Subject]"],
-    levels: ["CSEET", "CS Executive", "CS Professional"],
-    stream: "CS" as const,
-    bio: "Teaches [subject] for CSEET, CS Executive and CS Professional.",
-    photo: "/faculty/sample/cs-faculty.svg",
-    samplePhoto: "/faculty/sample/cs-faculty.svg",
-    tone: "faculty-portrait-gold",
-  },
 ];
 
 function initialsFor(name: string) {
@@ -151,13 +136,13 @@ export default function FacultyHighlights() {
     <section className="section-padding overflow-hidden bg-off-white">
       <div className="container-wide">
         <header className="mx-auto mb-10 max-w-3xl text-center">
-          <span className="section-label">Meet Your Mentors</span>
+          <span className="section-label">Our Core Team</span>
           <h2 className="mt-3 text-3xl font-bold leading-tight text-navy sm:text-4xl">
-            Our Core Team: Qualified CA and CS Faculty
+            Learn from Qualified CAs and CS Professionals
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-secondary sm:text-base">
-            Learn from qualified Chartered Accountants and company secretaries
-            with years of classroom experience.
+            Learn from qualified Chartered Accountants, including a dual-qualified
+            Company Secretary, with decades of teaching experience.
           </p>
         </header>
 
@@ -203,6 +188,7 @@ export default function FacultyHighlights() {
 
         <div
           ref={carouselRef}
+          id="faculty-carousel"
           aria-label="Faculty cards. Select a card to view trainer details."
           className="faculty-carousel flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-5"
           role="region"
@@ -261,7 +247,6 @@ export default function FacultyHighlights() {
                           <GraduationCap aria-hidden="true" size={17} />
                           <span>
                             <strong>{member.qualification}</strong>
-                            <span>{member.membership}</span>
                           </span>
                         </span>
                         <span className="faculty-back-label">Teaches</span>
@@ -282,11 +267,14 @@ export default function FacultyHighlights() {
           })}
         </div>
 
-        <p className="mx-auto mt-2 max-w-3xl text-center text-xs leading-5 text-muted">
-          Faculty membership details and LinkedIn profiles: [Add verified details
-          before publishing.]
-        </p>
-
+        <div className="mt-6 text-center">
+          <Link
+            className="text-sm font-semibold text-navy underline decoration-gold underline-offset-4"
+            href="#faculty-carousel"
+          >
+            Meet All Faculty
+          </Link>
+        </div>
       </div>
     </section>
   );

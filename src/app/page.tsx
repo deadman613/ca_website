@@ -6,24 +6,19 @@ import ResourcesTeaser from "@/components/home/ResourcesTeaser";
 import FacultyHighlights from "@/components/home/FacultyHighlights";
 import StudentReviewsWithVideos from "@/components/home/StudentReviewsWithVideos";
 import RecentBlogSection from "@/components/home/RecentBlogSection";
-import CompetitorSection from "@/components/home/CompetitorSection";
-import PodcastSection from "@/components/home/PodcastSection";
 import FAQSection from "@/components/home/FAQSection";
 import CTASection from "@/components/home/CTASection";
-import DemoBookingSection from "@/components/home/DemoBookingSection";
 import USPSection from "@/components/home/USPSection";
-import ResultsSection from "@/components/home/ResultsSection";
-import PreparationProcess from "@/components/home/PreparationProcess";
 import Reveal from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
-  title: "CA Coaching in Delhi | CA & CS Online Classes | Delhi CA School",
+  title: "CA, CS & CAT Coaching in Delhi | Delhi CA School",
   description:
-    "500+ CAs made. Join Delhi CA School for CA Foundation, Inter, Final and CS coaching with live lectures, test series and a free demo class.",
+    "Structured course guidance, exam preparation resources and expert coaching for CA, CS and CAT aspirants in Delhi.",
   openGraph: {
-    title: "CA Coaching in Delhi | CA & CS Online Classes | Delhi CA School",
+    title: "CA, CS & CAT Coaching in Delhi | Delhi CA School",
     description:
-      "500+ CAs made. Join Delhi CA School for CA Foundation, Inter, Final and CS coaching with live lectures, test series and a free demo class.",
+      "Structured course guidance, exam preparation resources and expert coaching for CA, CS and CAT aspirants in Delhi.",
   },
 };
 
@@ -32,8 +27,8 @@ export default function HomePage() {
     <>
       <Hero />
       <Reveal><CourseOverview /></Reveal>
-      <Reveal><USPSection /></Reveal>
       <Reveal><HowWeTeach /></Reveal>
+      <Reveal><USPSection /></Reveal>
       <Reveal><ResourcesTeaser /></Reveal>
       <Reveal><FacultyHighlights /></Reveal>
       {/* <Reveal><ResultsSection /></Reveal> */}

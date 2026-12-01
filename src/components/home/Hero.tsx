@@ -5,10 +5,12 @@ import { ArrowRight, Star } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
 
 const bullets = [
-  "Taught by qualified CA and CS faculty",
-  "Online and classroom batches",
-  "Free counselling and a free demo before you enrol",
-  "CA Foundation to Final and CSEET to CS Professional",
+  "CA Foundation to CA Final coaching",
+  "CSEET to CS Professional coaching",
+  "CAT coaching for IIM and B-school aspirants",
+  "Online and offline batches available",
+  "Expert faculty and regular mock tests",
+  "Free demo class before enrolment",
 ];
 
 export default function Hero() {
@@ -25,8 +27,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative w-full overflow-hidden"
-      style={{ height: "110vh", minHeight: "660px", maxHeight: "960px" }}
+      className="relative min-h-[980px] w-full overflow-hidden sm:min-h-[900px] lg:min-h-[760px]"
     >
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
           LAYER 1 — Full-bleed video background
@@ -81,17 +82,7 @@ export default function Hero() {
           LAYER 2 — Right text panel with
           diagonal left edge (clip-path)
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <div
-        className="absolute top-0 right-0 h-full flex items-center"
-        style={{
-          /* Panel occupies right ~46% of viewport */
-          width: "48%",
-          /* Diagonal left edge: top-left corner pushed right ~80px,
-             bottom-left corner at 0 → creates the slant */
-          clipPath: "polygon(80px 0%, 100% 0%, 100% 100%, 0% 100%)",
-          background: "linear-gradient(135deg, #023CA9 0%, #023CA9 60%, #023CA9 100%)",
-        }}
-      >
+      <div className="absolute inset-0 flex items-center bg-navy/95 lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[64%] lg:bg-navy">
         {/* Inner dot-grid texture */}
         <div
           className="absolute inset-0 pointer-events-none"
@@ -107,11 +98,11 @@ export default function Hero() {
         />
 
         {/* ── CONTENT ── */}
-        <div className="relative z-10 pl-20 pr-10 py-10 w-full">
+        <div className="relative z-10 mx-auto w-full max-w-3xl px-6 py-24 sm:px-10 lg:mx-0 lg:py-12 lg:pl-24 lg:pr-10">
 
           {/* Discovery badge */}
           <div
-            className="inline-flex items-center gap-2 rounded-full mb-6 px-4 py-1.5"
+            className="mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5"
             style={{ background: "rgba(201,168,76,0.18)", border: "1px solid rgba(201,168,76,0.4)" }}
           >
             <Star size={12} className="text-gold fill-gold" />
@@ -123,35 +114,48 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* Heading */}
+          <p className="mb-2 text-sm font-semibold tracking-wide text-gold-light sm:text-base">
+            Your Journey, Structured.
+          </p>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/75">
+            CA | CS | CAT
+          </p>
+          <p className="mb-5 text-xs leading-relaxed text-white/65">
+            Structured preparation designed to keep students on track—whether
+            it&apos;s CA, CS or CAT.
+          </p>
           <h1
-            className="font-bold leading-[1.15] mb-7"
+            className="mb-4 font-bold leading-tight"
             style={{
               fontFamily: "Poppins, sans-serif",
               fontWeight: 800,
-              fontSize: "clamp(1.6rem, 2.6vw, 2.8rem)",
+              fontSize: "clamp(1.65rem, 2.8vw, 2.5rem)",
               letterSpacing: "-0.01em",
               color: "#ffffff",
             }}
           >
-            CA Coaching in Delhi:
-            <br />
-            <span style={{ color: "#E8C97A", fontWeight: 700 }}>
-              Foundation to Final, Online and Offline
-            </span>
+            CA, CS and CAT Coaching in Delhi: Your Journey, Structured
           </h1>
 
-          <p className="mb-3 text-sm leading-relaxed text-white/85">
-            CA Foundation to Final | CS CSEET to Professional
+          <p className="mb-3 text-sm font-medium leading-relaxed text-white/90 sm:text-base">
+            Structured course guidance, exam preparation resources and expert
+            coaching for CA, CS and CAT aspirants in Delhi.
           </p>
-          <p className="mb-6 text-xs leading-relaxed text-white/70">
-            Delhi CA School is run by qualified Chartered Accountants and company secretaries.
-            Study through live online or Delhi classroom batches, follow a fixed syllabus plan,
-            and begin with a free demo.
+          <p className="mb-3 text-xs leading-relaxed text-white/75 sm:text-sm">
+            Delhi CA School is a CA coaching institute in Delhi that also offers
+            company secretary coaching and MBA entrance coaching for CAT.
+            Whether you are starting your CA journey, preparing for CS levels or
+            targeting IIMs through CAT, we provide structured programmes
+            designed to keep you on track.
+          </p>
+          <p className="mb-5 text-xs leading-relaxed text-white/75 sm:text-sm">
+            Our coaching combines live classes, recorded lectures, study
+            material, regular tests and doubt support. Students can choose
+            online classes or offline classroom batches in Delhi based on their
+            schedule and learning preference.
           </p>
 
-          {/* Bullet points — 2 columns */}
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3.5 mb-8">
+          <div className="mb-6 grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
             {bullets.map((point) => (
               <div key={point} className="flex items-start gap-2.5">
                 {/* Circle outline checkmark — matches JK Shah style */}
@@ -179,37 +183,36 @@ export default function Hero() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span className="text-white/80 text-sm leading-snug">{point}</span>
+                <span className="text-sm leading-snug text-white/80">{point}</span>
               </div>
             ))}
           </div>
 
-          {/* CTA Button — solid amber/gold, matches JK Shah */}
-          <Link
-            href="/courses"
-            className="inline-flex items-center gap-2 font-bold rounded-md transition-all duration-200 hover:-translate-y-0.5"
-            style={{
-              background: "#C9A84C",
-              color: "var(--color-navy)",
-              fontSize: "0.9rem",
-              padding: "0.8rem 1.75rem",
-              boxShadow: "0 4px 20px rgba(201,168,76,0.35)",
-            }}
-          >
-            Explore Our Courses
-            <ArrowRight size={16} />
-          </Link>
-          <Link
-            href="/contact#demo"
-            className="ml-3 inline-flex items-center rounded-md border border-white/40 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-          >
-            Book a free demo
-          </Link>
-          <p className="mt-5 text-xs font-semibold tracking-wide text-white/75">
-            500+ CAs made since [year] | Rated [/5] on Google by [] students | ICAI-qualified faculty
-          </p>
-          <p className="mt-2 text-[10px] leading-relaxed text-white/55">
-            Path designed to finish before 21, subject to clearing each attempt on schedule.
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/contact#demo"
+              className="inline-flex items-center justify-center gap-2 rounded-md font-bold transition-all duration-200 hover:-translate-y-0.5"
+              style={{
+                background: "#C9A84C",
+                color: "var(--color-navy)",
+                fontSize: "0.9rem",
+                padding: "0.8rem 1.25rem",
+                boxShadow: "0 4px 20px rgba(201,168,76,0.35)",
+              }}
+            >
+              Book a Free Demo Class
+              <ArrowRight size={16} />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-md border border-white/40 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              Talk to a Counsellor
+            </Link>
+          </div>
+          <p className="mt-5 text-xs font-semibold leading-relaxed tracking-wide text-white/75">
+            500+ CAs made | Qualified CA and CS faculty | Expert CAT mentors |
+            Online and offline batches
           </p>
         </div>
       </div>

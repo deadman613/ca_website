@@ -27,8 +27,8 @@ export default function ContactPage() {
   const { stream } = useStream();
   const courses =
     stream === "CA"
-      ? ["CA Foundation", "CA Intermediate", "CA Final"]
-      : ["CSEET (Foundation)", "CS Executive", "CS Professional"];
+      ? ["CA Foundation", "CA Intermediate", "CA Final", "CAT Coaching"]
+      : ["CSEET (Foundation)", "CS Executive", "CS Professional", "CAT Coaching"];
 
   const {
     register,

@@ -484,6 +484,7 @@ export default function MarkdownEditor({ initialValue }: MarkdownEditorProps) {
             aria-label={label}
             className="rounded-md p-2 text-navy transition-colors hover:bg-gold/15 hover:text-navy"
             key={label}
+            onMouseDown={(event) => event.preventDefault()}
             onClick={() => applyFormat(before, after, "line" in item && item.line)}
             title={label}
             type="button"

@@ -2,12 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Sparkles } from "lucide-react";
 import type { BlogCategory, BlogPost } from "@/lib/data/blogs";
 import { blogCategories } from "@/lib/data/blogs";
 import { useStream } from "@/components/layout/StreamProvider";
 
 const categoryColors: Record<string, string> = {
+  CA: "border-blue-200 bg-blue-50 text-blue-700",
+  CS: "border-purple-200 bg-purple-50 text-purple-700",
+  CAT: "border-amber-200 bg-amber-50 text-amber-700",
   "CA Foundation": "border-emerald-200 bg-emerald-50 text-emerald-700",
   "CA Inter":      "border-orange-200 bg-orange-50 text-orange-700",
   "CA Final":      "border-amber-200 bg-amber-50 text-amber-700",
@@ -38,9 +42,13 @@ export default function BlogListing({ posts }: { posts: BlogPost[] }) {
     stream === "CA"
       ? posts.filter((post) =>
           ["CA Foundation", "CA Inter", "CA Final", "Career guidance", "Exam update", "Study strategy"].includes(post.category)
+          || post.category === "CA"
+          || post.category === "CAT"
         )
       : posts.filter((post) =>
           ["CSEET", "CS Executive", "CS Professional", "Career guidance", "Exam update", "Study strategy"].includes(post.category)
+          || post.category === "CS"
+          || post.category === "CAT"
         );
 
   const featuredPosts = streamPosts.slice(0, 3);
@@ -100,10 +108,13 @@ export default function BlogListing({ posts }: { posts: BlogPost[] }) {
                   >
                     <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl bg-gradient-to-br from-blue-50 to-slate-100">
                       {featuredPost.featuredImage ? (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
-                          style={{ backgroundImage: `url("${featuredPost.featuredImage}")` }}
+                        <Image
+                          alt={featuredPost.title}
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          src={featuredPost.featuredImage}
+                          unoptimized
                         />
                       ) : (
                         <>
@@ -189,10 +200,13 @@ export default function BlogListing({ posts }: { posts: BlogPost[] }) {
                   {/* Image */}
                   <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl bg-gradient-to-br from-blue-50 to-slate-100">
                     {post.featuredImage ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
-                        style={{ backgroundImage: `url("${post.featuredImage}")` }}
+                      <Image
+                        alt={post.title}
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        src={post.featuredImage}
+                        unoptimized
                       />
                     ) : (
                       <span className="absolute inset-0 flex items-center justify-center">

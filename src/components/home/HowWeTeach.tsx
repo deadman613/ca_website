@@ -12,23 +12,23 @@ const features = [
   {
     number: "01",
     icon: Video,
-    title: "Learn from anywhere",
+    title: "Video library with industry-best faculty",
     description:
-      "Get unlimited access to CA recorded lectures by our faculty. Watch, rewind and revise anytime, from any device. Lectures are updated after ICAI amendments, so you never study outdated rules.",
-    label: "Recorded lectures",
+      "Get unlimited access to high-quality recorded lectures by our expert faculty. Watch, rewind and revise anytime, from any device. Lectures are updated after syllabus or exam-pattern changes, so you never study outdated content.",
+    label: "Anytime access",
   },
   {
     number: "02",
     icon: Clock3,
-    title: "Finish the syllabus on time",
+    title: "100% time-bound syllabus completion",
     description:
-      "Every batch follows a published schedule, with the syllabus completed in time for focused revision before the exam.",
-    label: "Time-bound batches",
+      "Every batch follows a published schedule. The syllabus is finished with time left for revision.",
+    label: "Published schedule",
   },
   {
     number: "03",
     icon: Brain,
-    title: "Make learning stick",
+    title: "Learning pedagogy designed to stick",
     description:
       "Short concept blocks, practice after every topic and a recap before each new chapter help reinforce what you learn.",
     label: "Practice-led learning",
@@ -36,10 +36,10 @@ const features = [
   {
     number: "04",
     icon: BookOpenCheck,
-    title: "Understand the why",
+    title: "Focus on conceptual clarity",
     description:
-      "We teach the reasoning behind each rule, building conceptual clarity to help you tackle unfamiliar exam questions.",
-    label: "Conceptual clarity",
+      "We teach the reason behind each rule, so you can answer unseen questions in the exam.",
+    label: "Understand the why",
   },
 ];
 
@@ -53,9 +53,9 @@ export default function HowWeTeach() {
               Premium Learning
             </span>
             <h2 className="mt-5 text-3xl font-bold leading-tight text-navy sm:text-4xl lg:text-5xl">
-              We don&apos;t hope for results.
+              We Don&apos;t Hope for Results.
               <span className="mt-1 block text-navy/65">
-                We engineer them.
+                We Engineer Them.
               </span>
               <span className="mt-1 block text-gold-muted">
                 Every. Single. Year.

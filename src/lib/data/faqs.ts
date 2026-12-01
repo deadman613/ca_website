@@ -164,40 +164,11 @@ export const testimonials: Testimonial[] = [
     id: "t1",
     name: "Arjun Patel",
     qualification: "CA Intermediate Cleared",
+    rank: "AIR 12",
     batch: "2024 Batch",
     review:
       "Delhi CA School helped me approach CA preparation with more structure. The teaching approach and practice made me more confident before the exam.",
     rating: 5,
     photo: "/testimonials/arjun.jpg",
-  },
-  {
-    id: "t2",
-    name: "Sneha Reddy",
-    qualification: "CA Foundation Cleared",
-    batch: "2024 Batch",
-    review:
-      "The Foundation program here is exceptional. As a student who was nervous about the CA journey, the faculty made every concept accessible and the doubt sessions were incredibly helpful. The study material is also comprehensive — I didn't need anything beyond what was provided.",
-    rating: 5,
-    photo: "/testimonials/sneha.jpg",
-  },
-  {
-    id: "t3",
-    name: "Karthik Rajan",
-    qualification: "CA Final Cleared",
-    batch: "2023 Batch",
-    review:
-      "I joined the Fast Track Final batch and was amazed at the quality of preparation. The faculty's depth of knowledge, especially in Financial Reporting and Direct Tax, is exceptional. The mock exams were tougher than the actual exam, which is exactly what you need for the CA Final.",
-    rating: 5,
-    photo: "/testimonials/karthik.jpg",
-  },
-  {
-    id: "t4",
-    name: "Meera Singh",
-    qualification: "CA Intermediate (Group 1)",
-    batch: "2024 Batch",
-    review:
-      "I was a working professional who joined the weekend batch. The flexibility and the dedication of the faculty to accommodate our questions even after class was remarkable. The taxation faculty in particular is outstanding — best I have experienced.",
-    rating: 5,
-    photo: "/testimonials/meera.jpg",
   },
 ];

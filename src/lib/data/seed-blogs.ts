@@ -14,6 +14,9 @@ export interface BlogPost {
 }
 
 export type BlogCategory =
+  | "CA"
+  | "CS"
+  | "CAT"
   | "CA Foundation"
   | "CA Inter"
   | "CA Final"
@@ -364,6 +367,9 @@ Speak to our counsellors to understand how CA fits your career aspirations.
 ];
 
 export const blogCategories: BlogCategory[] = [
+  "CA",
+  "CS",
+  "CAT",
   "CA Foundation",
   "CA Inter",
   "CA Final",

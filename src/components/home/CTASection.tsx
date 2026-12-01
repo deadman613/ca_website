@@ -13,11 +13,11 @@ export default function CTASection() {
           <span className="section-label mb-4 block">Start Your Journey</span>
           <h2 className="font-playfair text-white text-4xl lg:text-5xl font-bold mb-6 leading-tight">
             Ready to Begin Your{" "}
-            <span className="text-gold-light italic">CA or CS Journey?</span>
+            <span className="text-gold-light italic">CA, CS or CAT Journey?</span>
           </h2>
           <p className="text-white/80 text-lg leading-relaxed mb-10 max-w-xl mx-auto">
             Book a free demo class today. Our academic counsellors will guide
-            you to the right course and batch based on your stream, stage and goals.
+            you to the right program and batch based on your stream, stage and goals.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">

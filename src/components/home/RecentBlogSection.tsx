@@ -1,9 +1,13 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Calendar, User, ArrowRight } from "lucide-react";
 import { getVisibleBlogPosts } from "@/lib/blogs";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 const categoryColors: Record<string, string> = {
+  CA: "text-blue-700 bg-blue-50 border-blue-200",
+  CS: "text-purple-700 bg-purple-50 border-purple-200",
+  CAT: "text-amber-700 bg-amber-50 border-amber-200",
   "CA Foundation": "text-emerald-700 bg-emerald-50 border-emerald-200",
   "CA Inter": "text-orange-700 bg-orange-50 border-orange-200",
   "CA Final": "text-amber-700 bg-amber-50 border-amber-200",
@@ -56,10 +60,16 @@ export default async function RecentBlogSection() {
             >
               {/* Featured image or colour strip */}
               {post.featuredImage ? (
-                <div
-                  className="h-44 w-full bg-cover bg-center"
-                  style={{ backgroundImage: `url('${post.featuredImage}')` }}
-                />
+                <div className="relative h-44 w-full overflow-hidden">
+                  <Image
+                    alt={post.title}
+                    className="object-cover"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    src={post.featuredImage}
+                    unoptimized
+                  />
+                </div>
               ) : (
                 <div className="h-2 w-full bg-gradient-to-r from-gold to-gold/40" />
               )}
