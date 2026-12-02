@@ -29,7 +29,7 @@ export default function HomePage() {
       <Reveal><CourseOverview /></Reveal>
       <Reveal><HowWeTeach /></Reveal>
       <Reveal><USPSection /></Reveal>
-      <Reveal><ResourcesTeaser /></Reveal>
+      {/* <Reveal><ResourcesTeaser /></Reveal> */}
       <Reveal><FacultyHighlights /></Reveal>
       {/* <Reveal><ResultsSection /></Reveal> */}
       {/* 1 — Student reviews with video testimonials */}
@@ -43,7 +43,7 @@ export default function HomePage() {
       {/* <Reveal><PodcastSection /></Reveal> */}
       <Reveal><FAQSection /></Reveal>
       {/* <Reveal><DemoBookingSection /></Reveal> */}
-      <Reveal><CTASection /></Reveal>
+      {/* <Reveal><CTASection /></Reveal> */}
     </>
   );
 }

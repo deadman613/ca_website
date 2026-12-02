@@ -37,7 +37,7 @@ export default function Footer() {
     <footer className="bg-navy text-white">
       {/* Main Footer */}
       <div className="container-wide py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-6 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-2">
             {/* Logo */}
@@ -103,6 +103,25 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+
+          {/* Address Column */}
+          <div className="min-w-0">
+            <h4 className="mb-5 text-sm font-semibold uppercase tracking-wide text-white">
+              Visit Us
+            </h4>
+            <address className="mb-4 text-sm not-italic leading-relaxed text-white/80">
+              2nd Floor, Savitri Cinema Complex, Co-Working Space Design, Block
+              E, Greater Kailash II, Greater Kailash, New Delhi, Delhi 110048
+            </address>
+            <iframe
+              allowFullScreen
+              className="h-48 w-full rounded-lg border-0"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56098.63265478796!2d77.16114699182975!3d28.504696867398685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce3115a04b78f%3A0x59a878b36689c0ae!2sDelhi%20Law%20School!5e0!3m2!1sen!2sin!4v1794562618094!5m2!1sen!2sin"
+              title="Map showing Delhi Law School, Greater Kailash II, New Delhi"
+            />
+          </div>
         </div>
       </div>
 
