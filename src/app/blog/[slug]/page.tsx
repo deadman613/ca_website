@@ -327,7 +327,7 @@ export default async function BlogPostPage({ params }: Props) {
                 {post.featuredImage ? (
                   <div
                     aria-label={`Featured image for ${post.title}`}
-                    className="aspect-[16/7] overflow-hidden rounded-xl bg-cover bg-center"
+                    className="aspect-[16/7] overflow-hidden rounded-xl bg-slate-50 bg-contain bg-center bg-no-repeat"
                     role="img"
                     style={{ backgroundImage: `url("${post.featuredImage}")` }}
                   />

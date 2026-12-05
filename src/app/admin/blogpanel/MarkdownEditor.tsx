@@ -31,7 +31,6 @@ const toolbarItems = [
   { label: "Italic", icon: Italic, before: "*", after: "*" },
   { label: "Bullet list", icon: List, before: "- ", after: "", line: true },
   { label: "Quote", icon: Quote, before: "> ", after: "", line: true },
-  { label: "Link", icon: Link, before: "[", after: "](https://)" },
 ] as const;
 
 type TableAlignment = "left" | "center" | "right";
@@ -117,6 +116,9 @@ export default function MarkdownEditor({ initialValue }: MarkdownEditorProps) {
   const [uploadError, setUploadError] = useState("");
   const [previewMode, setPreviewMode] = useState(false);
   const [tableDialogOpen, setTableDialogOpen] = useState(false);
+  const [linkDialogOpen, setLinkDialogOpen] = useState(false);
+  const [linkText, setLinkText] = useState("");
+  const [linkUrl, setLinkUrl] = useState("");
   const [isUpdatingTable, setIsUpdatingTable] = useState(false);
   const [tableRows, setTableRows] = useState<string[][]>([
     ["Header 1", "Header 2", "Header 3"],
@@ -132,6 +134,50 @@ export default function MarkdownEditor({ initialValue }: MarkdownEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const tableSelectionRef = useRef<{ start: number; end: number } | null>(null);
+  const linkSelectionRef = useRef<{ start: number; end: number } | null>(null);
+
+  function openLinkEditor() {
+    const textarea = textareaRef.current;
+    const selection = {
+      start: textarea?.selectionStart ?? value.length,
+      end: textarea?.selectionEnd ?? value.length,
+    };
+    linkSelectionRef.current = selection;
+    setLinkText(value.slice(selection.start, selection.end));
+    setLinkUrl("");
+    setLinkDialogOpen(true);
+  }
+
+  function insertLink() {
+    const selection = linkSelectionRef.current ?? {
+      start: value.length,
+      end: value.length,
+    };
+    const escapedText = linkText
+      .replace(/\\/g, "\\\\")
+      .replace(/\[/g, "\\[")
+      .replace(/\]/g, "\\]");
+    const escapedUrl = linkUrl
+      .trim()
+      .replace(/\s/g, "%20")
+      .replace(/\\/g, "\\\\")
+      .replace(/\(/g, "\\(")
+      .replace(/\)/g, "\\)");
+    const markdown = `[${escapedText}](${escapedUrl})`;
+    const nextValue =
+      value.slice(0, selection.start) + markdown + value.slice(selection.end);
+    setValue(nextValue);
+    setLinkDialogOpen(false);
+
+    const textarea = textareaRef.current;
+    if (textarea) {
+      const cursorPosition = selection.start + markdown.length;
+      requestAnimationFrame(() => {
+        textarea.focus();
+        textarea.setSelectionRange(cursorPosition, cursorPosition);
+      });
+    }
+  }
 
   function applyParagraph() {
     const textarea = textareaRef.current;
@@ -494,6 +540,17 @@ export default function MarkdownEditor({ initialValue }: MarkdownEditorProps) {
         ))}
 
         <button
+          aria-label="Insert link"
+          className="rounded-md p-2 text-navy transition-colors hover:bg-gold/15 hover:text-navy"
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={openLinkEditor}
+          title="Insert link"
+          type="button"
+        >
+          <Link aria-hidden="true" size={16} />
+        </button>
+
+        <button
           aria-label="Insert table"
           className="rounded-md p-2 text-navy transition-colors hover:bg-gold/15 hover:text-navy"
           onClick={openTableEditor}
@@ -738,6 +795,61 @@ export default function MarkdownEditor({ initialValue }: MarkdownEditorProps) {
               </button>
               <button className="btn-gold" onClick={insertTable} type="button">
                 {isUpdatingTable ? "Update table" : "Insert table"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {linkDialogOpen && (
+        <div
+          aria-labelledby={`${editorId}-link-title`}
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
+          role="dialog"
+        >
+          <div className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-2xl sm:p-7">
+            <h3 className="text-lg font-semibold text-navy" id={`${editorId}-link-title`}>
+              Insert link
+            </h3>
+            <div className="mt-4 space-y-4">
+              <label className="block text-sm font-medium text-navy">
+                Link text
+                <input
+                  autoFocus
+                  className="input-field mt-2"
+                  onChange={(event) => setLinkText(event.target.value)}
+                  placeholder="Text to display"
+                  required
+                  value={linkText}
+                />
+              </label>
+              <label className="block text-sm font-medium text-navy">
+                Link URL
+                <input
+                  className="input-field mt-2"
+                  onChange={(event) => setLinkUrl(event.target.value)}
+                  placeholder="https://example.com or /internal-page"
+                  required
+                  value={linkUrl}
+                />
+              </label>
+            </div>
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-navy"
+                onClick={() => setLinkDialogOpen(false)}
+                type="button"
+              >
+                Cancel
+              </button>
+              <button
+                className="btn-gold disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={!linkText.trim() || !linkUrl.trim()}
+                onClick={insertLink}
+                type="button"
+              >
+                Insert link
               </button>
             </div>
           </div>

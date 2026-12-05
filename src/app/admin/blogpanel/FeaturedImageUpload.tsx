@@ -127,7 +127,7 @@ export default function FeaturedImageUpload({ initialUrl }: FeaturedImageUploadP
         <div className="relative overflow-hidden rounded-xl border border-slate-200">
           <Image
             alt="Featured image preview"
-            className="h-48 w-full object-cover"
+            className="h-48 w-full bg-slate-50 object-contain"
             height={192}
             src={preview}
             unoptimized

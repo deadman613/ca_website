@@ -1,232 +1,194 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Star } from "lucide-react";
-import { useRef, useState, useEffect } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
-const bullets = [
-  "CA Foundation to CA Final coaching",
-  "CSEET to CS Professional coaching",
-  "CAT coaching for IIM and B-school aspirants",
-  "Online and offline batches available",
-  "Expert faculty and regular mock tests",
-  "Free demo class before enrolment",
+const slides = [
+  {
+    image: "/herobanner/dcas_banner_logo_removed.webp",
+    alt: "The Institute of Chartered Accountants of India building",
+    eyebrow: "CHARTERED ACCOUNTANCY",
+    title: "Build a career that counts.",
+    description:
+      "A clear, supported route from CA Foundation through to your final examinations.",
+    course: "Explore CA courses",
+    href: "/courses?stream=CA",
+  },
+  {
+    image: "/herobanner/cs_web_graphic_updated.webp",
+    alt: "The Institute of Company Secretaries of India headquarters",
+    eyebrow: "COMPANY SECRETARY",
+    title: "Every milestone. A clearer next step.",
+    description:
+      "Move from CSEET to CS Professional with focused classes, mock practice and doubt support.",
+    course: "Explore CS courses",
+    href: "/courses?stream=CS",
+  },
+  {
+    image: "/herobanner/cat_banner_1920x1080_updated.webp",
+    alt: "Leading Indian business school campuses",
+    eyebrow: "COMMON ADMISSION TEST",
+    title: "Turn your CAT ambition into a plan.",
+    description:
+      "Build the strategy, practice and confidence to take your next step toward a leading business school.",
+    course: "Talk to a CAT mentor",
+    href: "/contact#demo",
+  },
+  {
+    image: "/herobanner/delhi_ca_school_final.webp",
+    alt: "Delhi CA School students learning in a classroom",
+    eyebrow: "DELHI CA SCHOOL",
+    title: "Three pathways. One place to begin.",
+    description:
+      "Expert-led coaching for CA, CS and CAT, with online and classroom learning options.",
+    course: "Explore all courses",
+    href: "/courses",
+  },
 ];
 
+const AUTOPLAY_INTERVAL = 6500;
+
 export default function Hero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [muted, setMuted] = useState(true);
-  const [videoLoaded, setVideoLoaded] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [focusPaused, setFocusPaused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const slide = slides[activeIndex];
+  const isRotationPaused = focusPaused || prefersReducedMotion;
 
   useEffect(() => {
-    const v = videoRef.current;
-    if (v) {
-      v.play().catch(() => {});
-    }
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    const updateMotionPreference = () =>
+      setPrefersReducedMotion(motionPreference.matches);
+
+    updateMotionPreference();
+    motionPreference.addEventListener("change", updateMotionPreference);
+    return () =>
+      motionPreference.removeEventListener("change", updateMotionPreference);
   }, []);
+
+  useEffect(() => {
+    if (isRotationPaused) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % slides.length);
+    }, AUTOPLAY_INTERVAL);
+
+    return () => window.clearInterval(timer);
+  }, [isRotationPaused]);
+
+  function showSlide(index: number) {
+    setActiveIndex((index + slides.length) % slides.length);
+  }
 
   return (
     <section
-      className="relative min-h-[980px] w-full overflow-hidden sm:min-h-[900px] lg:min-h-[760px]"
+      aria-label="Featured courses"
+      aria-roledescription="carousel"
+      className="w-full bg-[#06142b] text-white"
+      onFocusCapture={() => setFocusPaused(true)}
+      onBlurCapture={(event) => {
+        if (
+          !(event.relatedTarget instanceof Node) ||
+          !event.currentTarget.contains(event.relatedTarget)
+        ) {
+          setFocusPaused(false);
+        }
+      }}
     >
-      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          LAYER 1 — Full-bleed video background
-          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/herosection2.png')" }}
+        className="relative aspect-[16/9] max-h-[760px] w-full overflow-hidden bg-[#06142b]"
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${activeIndex + 1} of ${slides.length}: ${slide.eyebrow}`}
       >
-        {/* VIDEO */}
-        <video
-          ref={videoRef}
-          autoPlay
-          muted={muted}
-          loop
-          playsInline
-          onLoadedData={() => setVideoLoaded(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-            videoLoaded ? "opacity-100" : "opacity-0"
-          }`}
-          style={{ objectPosition: "center center" }}
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-
-        {/* Mute button — bottom-left of video */}
-        <button
-          onClick={() => {
-            setMuted((m) => {
-              if (videoRef.current) videoRef.current.muted = !m;
-              return !m;
-            });
-          }}
-          className="absolute bottom-5 left-5 z-20 flex items-center gap-1.5 text-white/60 hover:text-white transition-colors text-xs"
-          title={muted ? "Unmute" : "Mute"}
-        >
-          {muted ? (
-            /* muted icon */
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16.5 12A4.5 4.5 0 0 0 14 8V11.18L16.45 13.63A4.43 4.43 0 0 0 16.5 12zM19 12a7 7 0 0 1-.36 2.22L20 15.57A9 9 0 0 0 21 12a9 9 0 0 0-7-8.77V5.29A7 7 0 0 1 19 12zM4.27 3L3 4.27 7.73 9H3v6h4l5 5V13.27l4.25 4.25A6.92 6.92 0 0 1 14 19.54V21.23A9 9 0 0 0 17.69 18.24L19.73 20.27 21 19 3 1zM12 4 9.91 6.09 12 8.18z"/>
-            </svg>
-          ) : (
-            /* unmuted icon */
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zm2.5-.9V12A7 7 0 0 1 14 19v1.76A9 9 0 0 0 21 12a9 9 0 0 0-7-8.77V5.07A7 7 0 0 1 19 11.1z"/>
-            </svg>
-          )}
-          <span>{muted ? "Unmuted" : "Muted"}</span>
-        </button>
+        <Image
+          key={slide.image}
+          src={slide.image}
+          alt={slide.alt}
+          fill
+          priority={activeIndex === 0}
+          sizes="100vw"
+          className="hero-banner-image object-cover object-center"
+        />
       </div>
 
-      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          LAYER 2 — Right text panel with
-          diagonal left edge (clip-path)
-          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <div className="absolute inset-0 flex items-center bg-navy/95 lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[64%] lg:bg-navy">
-        {/* Inner dot-grid texture */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(circle, rgba(201,168,76,0.12) 1px, transparent 1px)`,
-            backgroundSize: "28px 28px",
-          }}
-        />
-        {/* Glow blob */}
-        <div
-          className="absolute top-0 right-0 w-64 h-64 rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%)" }}
-        />
-
-        {/* ── CONTENT ── */}
-        <div className="relative z-10 mx-auto w-full max-w-3xl px-6 py-24 sm:px-10 lg:mx-0 lg:py-12 lg:pl-24 lg:pr-10">
-
-          {/* Discovery badge */}
-          <div
-            className="mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5"
-            style={{ background: "rgba(201,168,76,0.18)", border: "1px solid rgba(201,168,76,0.4)" }}
-          >
-            <Star size={12} className="text-gold fill-gold" />
-            <span
-              className="text-xs font-bold tracking-widest uppercase"
-              style={{ color: "#E8C97A" }}
-            >
-              Delhi CA School
-            </span>
-          </div>
-
-          <p className="mb-2 text-sm font-semibold tracking-wide text-gold-light sm:text-base">
-            Your Journey, Structured.
+      <div className="mx-auto grid max-w-7xl gap-5 border-t border-white/10 px-5 py-5 sm:px-7 sm:py-6 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10 lg:px-10">
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#e8c97a] sm:text-xs">
+            {slide.eyebrow}
           </p>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/75">
-            CA | CS | CAT
-          </p>
-          <p className="mb-5 text-xs leading-relaxed text-white/65">
-            Structured preparation designed to keep students on track—whether
-            it&apos;s CA, CS or CAT.
-          </p>
-          <h1
-            className="mb-4 font-bold leading-tight"
-            style={{
-              fontFamily: "Poppins, sans-serif",
-              fontWeight: 800,
-              fontSize: "clamp(1.65rem, 2.8vw, 2.5rem)",
-              letterSpacing: "-0.01em",
-              color: "#ffffff",
-            }}
-          >
-            CA, CS and CAT Coaching in Delhi: Your Journey, Structured
+          <h1 className="mt-1 text-xl font-semibold leading-tight text-white sm:text-2xl">
+            {slide.title}
           </h1>
-
-          <p className="mb-3 text-sm font-medium leading-relaxed text-white/90 sm:text-base">
-            Structured course guidance, exam preparation resources and expert
-            coaching for CA, CS and CAT aspirants in Delhi.
-          </p>
-          <p className="mb-3 text-xs leading-relaxed text-white/75 sm:text-sm">
-            Delhi CA School is a CA coaching institute in Delhi that also offers
-            company secretary coaching and MBA entrance coaching for CAT.
-            Whether you are starting your CA journey, preparing for CS levels or
-            targeting IIMs through CAT, we provide structured programmes
-            designed to keep you on track.
-          </p>
-          <p className="mb-5 text-xs leading-relaxed text-white/75 sm:text-sm">
-            Our coaching combines live classes, recorded lectures, study
-            material, regular tests and doubt support. Students can choose
-            online classes or offline classroom batches in Delhi based on their
-            schedule and learning preference.
-          </p>
-
-          <div className="mb-6 grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
-            {bullets.map((point) => (
-              <div key={point} className="flex items-start gap-2.5">
-                {/* Circle outline checkmark — matches JK Shah style */}
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  className="flex-shrink-0 mt-0.5"
-                  style={{ color: "#C9A84C" }}
-                >
-                  <circle
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  />
-                  <path
-                    d="M8 12l3 3 5-6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span className="text-sm leading-snug text-white/80">{point}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/contact#demo"
-              className="inline-flex items-center justify-center gap-2 rounded-md font-bold transition-all duration-200 hover:-translate-y-0.5"
-              style={{
-                background: "#C9A84C",
-                color: "var(--color-navy)",
-                fontSize: "0.9rem",
-                padding: "0.8rem 1.25rem",
-                boxShadow: "0 4px 20px rgba(201,168,76,0.35)",
-              }}
-            >
-              Book a Free Demo Class
-              <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-md border border-white/40 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Talk to a Counsellor
-            </Link>
-          </div>
-          <p className="mt-5 text-xs font-semibold leading-relaxed tracking-wide text-white/75">
-            500+ CAs made | Qualified CA and CS faculty | Expert CAT mentors |
-            Online and offline batches
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-white/70">
+            {slide.description}
           </p>
         </div>
-      </div>
 
-      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          LAYER 3 — Thin top gradient for navbar
-          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <div
-        className="absolute top-0 left-0 right-0 h-24 pointer-events-none z-10"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(0,60,158,0.55) 0%, transparent 100%)",
-        }}
-      />
+        <div className="flex flex-col gap-4 lg:items-end">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href={slide.href}
+              className="inline-flex min-h-10 items-center gap-2 rounded bg-[#e8c97a] px-4 text-sm font-semibold text-[#09172a] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c97a]"
+            >
+              {slide.course}
+              <ArrowRight size={15} />
+            </Link>
+            <Link
+              href="/contact#demo"
+              className="inline-flex min-h-10 items-center rounded border border-white/25 px-4 text-sm font-medium text-white transition-colors hover:border-white/60 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Book a free demo
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <div
+              role="group"
+              aria-label={`Choose a course banner, slide ${activeIndex + 1} of ${slides.length}`}
+              className="flex items-center gap-2"
+            >
+              {slides.map((item, index) => (
+                <button
+                  key={item.eyebrow}
+                  type="button"
+                  aria-label={`Show ${item.eyebrow.toLowerCase()} banner`}
+                  aria-pressed={index === activeIndex}
+                  onClick={() => showSlide(index)}
+                  className={`h-2 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#e8c97a] ${
+                    index === activeIndex
+                      ? "w-6 bg-[#e8c97a]"
+                      : "w-2 bg-white/35 hover:bg-white/70"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                aria-label="Previous banner"
+                onClick={() => showSlide(activeIndex - 1)}
+                className="grid h-9 w-9 place-items-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#e8c97a]"
+              >
+                <ArrowLeft size={17} />
+              </button>
+              <button
+                type="button"
+                aria-label="Next banner"
+                onClick={() => showSlide(activeIndex + 1)}
+                className="grid h-9 w-9 place-items-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#e8c97a]"
+              >
+                <ArrowRight size={17} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

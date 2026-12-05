@@ -63,7 +63,7 @@ export default async function RecentBlogSection() {
                 <div className="relative h-44 w-full overflow-hidden">
                   <Image
                     alt={post.title}
-                    className="object-cover"
+                    className="bg-slate-50 object-contain"
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     src={post.featuredImage}

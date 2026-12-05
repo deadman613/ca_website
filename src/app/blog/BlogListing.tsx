@@ -110,7 +110,7 @@ export default function BlogListing({ posts }: { posts: BlogPost[] }) {
                       {featuredPost.featuredImage ? (
                         <Image
                           alt={featuredPost.title}
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          className="object-contain"
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           src={featuredPost.featuredImage}
@@ -202,7 +202,7 @@ export default function BlogListing({ posts }: { posts: BlogPost[] }) {
                     {post.featuredImage ? (
                       <Image
                         alt={post.title}
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className="object-contain"
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         src={post.featuredImage}
